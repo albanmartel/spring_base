@@ -7,7 +7,7 @@ import jakarta.persistence.Id;
 
 @Entity
 public class Article {
-    @id @GeneratedValue(strategy=GenerationType.IDENTITY)
+    @Id @GeneratedValue(strategy=GenerationType.IDENTITY)
     private Integer id;
 
     private String name;
@@ -21,6 +21,7 @@ public class Article {
     this.id = id;
     this.name = name;
     this.brand = brand;
+    this.price = price;
     }
 
     public Integer getId() {
