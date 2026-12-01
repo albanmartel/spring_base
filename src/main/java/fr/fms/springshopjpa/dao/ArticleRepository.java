@@ -8,6 +8,22 @@ import java.util.List;
 import java.util.Optional;
 
 public interface ArticleRepository extends JpaRepository<Article, Integer> {
+
+    // Add a new Article
+    @Transactional
+    default Optional<Integer> addArticle(String name, String brand, String description, double price) {
+        if (name == null || brand == null || description == null) {
+            return null;
+        }
+        Article article = new Article();
+        article.setName(name);
+        article.setBrand(brand);
+        article.setDescription(description);
+        article.setPrice(price);
+        Article saved = save(article);
+        return Optional.ofNullable(saved.getId());
+    }
+
     // find all Articles corresponding to a specific brand
     List<Article> findByBrand(String brand);
 
