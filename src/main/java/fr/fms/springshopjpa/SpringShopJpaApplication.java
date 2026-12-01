@@ -24,8 +24,24 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        articleRepository.save(new Article("S9", "Samsung", 250));
-        articleRepository.save(new Article("S8", "Samsung", 250));
-        articleRepository.save(new Article("GalaxyTab", "Samsung", 350));
+        if (categoryRepository.count() == 0 && articleRepository.count() == 0) {
+            System.out.println("Database is empty: insert initial data");
+            categoryRepository.save(new Category("Systèmes d'exploitation"));
+            articleRepository.save(new Article("Fenetose 12", "MicroProgramm", 150));
+            articleRepository.save(new Article("Void Linux 26", "Linux", 10));
+            categoryRepository.save(new Category("Matériel informatique"));
+            articleRepository.save(new Article("Souris gamin PRO X2 Superstrike Blanc et Noir", "LogiSketch", 99.99));
+            articleRepository.save(new Article("50 x DVD-R - 4.7 Go", "Verbatimes", 21));
+            articleRepository.save(new Article("50 x DVD-R - 4.7 Go", "Philippines", 21));
+            articleRepository.save(new Article("S9", "Samsung", 250));
+            articleRepository.save(new Article("S8", "Samsung", 250));
+            articleRepository.save(new Article("GalaxyTab", "Samsung", 350));
+            articleRepository.save(new Article("GalaxyS42", "Samsung", 1000));
+            categoryRepository.save(new Category("Librairie"));;
+            articleRepository.save(new Article("Clavier G413 SL", "LogiSketch", 89.99));
+            articleRepository.save(new Article("Programmer en Java avec ChatGPT", "Eyrolles", 34.));
+        } else {
+            System.out.println("Data is present in data base : first insert is ignore");
+        }
     }
 }
