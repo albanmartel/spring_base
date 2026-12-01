@@ -17,8 +17,7 @@ public class Article {
     public Article() {
     }
 
-    public Article(Integer id, String name, String brand, double price) {
-    this.id = id;
+    public Article(String name, String brand, double price) {
     this.name = name;
     this.brand = brand;
     this.price = price;
