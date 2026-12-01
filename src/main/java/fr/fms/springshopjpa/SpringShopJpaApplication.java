@@ -24,8 +24,13 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        categoryRepository.save(new Category("Smartphone"));
-        articleRepository.save(new Article("GalaxyS42", "Samsung", 1000));
+        categoryRepository.save(new Category("Systèmes d'exploitation"));
+        articleRepository.save(new Article("Fenetose 12", "MicroProgramm", 150));
+        articleRepository.save(new Article("Void Linux 26", "Linux", 10));
+        categoryRepository.save(new Category("Matériel informatique"));
+        articleRepository.save(new Article("Souris gamin PRO X2 Superstrike Blanc et Noir", "LogiSketch", 99.99));
+        articleRepository.save(new Article("50 x DVD-R - 4.7 Go", "Verbatimes", 21));
+        articleRepository.save(new Article("50 x DVD-R - 4.7 Go", "Philippines", 21));
     }
 
 }
