@@ -34,21 +34,98 @@ public class SpringShopJpaApplication implements CommandLineRunner {
         if (categoryRepository.count() == 0 && articleRepository.count() == 0) {
             log.info("Database is empty: insert initial data");
             categoryRepository.save(new Category("Systèmes d'exploitation"));
-            articleRepository.save(new Article("Fenetose 12", "MicroProgramm", 150));
-            articleRepository.save(new Article("Void Linux 26", "Linux", 10));
+            articleRepository.save(new Article(
+                    "Fenetose 12",
+                    "MicroProgramm",
+                    "Un système dédié aux PC quasi monopole des PC du monde occidental.",
+                    150)
+            );
+            articleRepository.save(new Article(
+                    "Void Linux 26",
+                    "Linux",
+                    "Un systèm opensource",
+                    10)
+            );
             categoryRepository.save(new Category("Matériel informatique"));
-            articleRepository.save(new Article("Souris gamin PRO X2 Superstrike Blanc et Noir", "LogiSketch", 99.99));
-            articleRepository.save(new Article("50 x DVD-R - 4.7 Go", "Verbatimes", 21));
-            articleRepository.save(new Article("50 x DVD-R - 4.7 Go", "Philippines", 21));
-            articleRepository.save(new Article("S9", "Samsung", 250));
-            articleRepository.save(new Article("S8", "Samsung", 250));
-            articleRepository.save(new Article("GalaxyTab", "Samsung", 350));
-            articleRepository.save(new Article("GalaxyS42", "Samsung", 1000));
+            articleRepository.save(new Article(
+                    "Souris gamin PRO X2 Superstrike Blanc et Noir",
+                    "LogiSketch",
+                    "Une souris conçue pour la précision : le capteur HERO 2 de cette souris gaming pour PC offre un suivi ",
+                    99.99)
+            );
+            articleRepository.save(new Article(
+                    "50 x DVD-R - 4.7 Go",
+                    "Verbatimes",
+                    "La capacité de stockage est de 4,7 Go. Cela correspond à une durée de lecture vidéo de 120 minutes. Vitesse : 1-16x. L'étui compact Slim contient 10 disques vierges. Les disques vierges de Philips ont une durée de vie très élevée pour une expérience utilisateur particulièrement longue.",
+                    21)
+            );
+            articleRepository.save(new Article(
+                    "50 x DVD-R - 4.7 Go",
+                    "Philippines",
+                    "La capacité de stockage est de 4,7 Go. Cela correspond à une durée de lecture vidéo de 120 minutes. Vitesse : 1-16x. L'étui compact Slim contient 10 disques vierges. Les disques vierges de Philips ont une durée de vie très élevée pour une expérience utilisateur particulièrement longue.",
+                    21)
+            );
+            articleRepository.save(new Article(
+                    "S9",
+                    "Samsung",
+                    "Le Samsung Galaxy S9 est un smartphone Android haut de gamme de type phablette sorti en 2018. Il dispose d'un écran Super AMOLED, d'un appareil photo à double ouverture, d'une batterie de 3 000 mAh et d'un processeur Snapdragon 845 ou Exynos 9810 selon les zones géographiques.",
+                    250)
+            );
+            articleRepository.save(new Article(
+                    "S8",
+                    "Samsung",
+                    "Samsung",
+                    250)
+            );
+            articleRepository.save(new Article(
+                    "Galaxy Tab S10",
+                    "Samsung",
+                    "L’IA accessible à tous\n" +
+                            "\n" +
+                            "Des fonctionnalités IA pour retoucher ses photos et faciliter son quotidien, avec Gemini et Entourer pour chercher\n" +
+                            "\n" +
+                            "Un design hérité du premium\n" +
+                            "\n" +
+                            "Fin, léger et résistant (IP68) pour vous accompagner au quotidien\n" +
+                            "\n" +
+                            "Un bel écran immersif de 10.9’’\n" +
+                            "\n" +
+                            "Pour profiter de vos films et séries préférés\n" +
+                            "\n" +
+                            "Un S Pen inclus\n" +
+                            "\n" +
+                            "Pour prendre des notes, vous organiser et libérer votre créativité\n" +
+                            "\n" +
+                            "Un écosystème qui vous facilite la vie\n" +
+                            "\n" +
+                            "Pour gagner du temps grâce aux interactions intuitives et fluides entre vos appareils Galaxy",
+                    649.99)
+            );
+            articleRepository.save(new Article(
+                    "GalaxyS42",
+                    "Samsung",
+                    "The Galaxy S 4 is Samsung's flagship device for 2013. The S 4 ups the ante of its predecessor thanks to a 5\" 1080p Super AMOLED display (PenTile 441 ppi), a pseudo octa-core Samsung Exynos 5410 or quad-core Qualcomm Snapdragon 600 (depending on region), 2 gigs of RAM, up to 64 gigs of storage",
+                    1000)
+            );
             categoryRepository.save(new Category("Librairie"));
-            articleRepository.save(new Article("Clavier G413 SL", "LogiSketch", 89.99));
-            articleRepository.save(new Article("Programmer en Java avec ChatGPT", "Eyrolles", 34.));
+            articleRepository.save(new Article(
+                    "Clavier G413 SL",
+                    "LogiSketch",
+                    "Le G413 TKL SE est dénué de pavé numérique, pour une performance optimale. Les switchs dignes d'un jeu vidéo offrent un retour d'information subtil au moment de l'actionnement, ce qui est idéal pour prendre des décisions en une fraction de seconde dans les jeux de compétition et les FPS.",
+                    89.99)
+            );
+            articleRepository.save(new Article(
+                    "Programmer en Java avec ChatGPT",
+                    "Eyrolles",
+                    "Cet ouvrage a pour objectif d'apprendre aux développeurs Java à utiliser ChatGPT et les API OpenAI pour créer des applications intelligentes. Le livre ne suppose aucune expérience préalable avec ChatGPT ou les API OpenAI",
+                    34.)
+            );
         } else {
             log.info("Data is present in data base : first insert is ignore");
+        }
+        log.info("Afficher tous les articles.");
+        for(Article article : articleRepository.findAll()) {
+            log.info(article.toString());
         }
         log.info("Fin de l'application.");
     }
