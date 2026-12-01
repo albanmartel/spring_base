@@ -24,3 +24,39 @@ Hibernate:
         primary key (id)
     ) engine=InnoDB
    ```
+
+## Implémenter un loger
+
+## Procédure : implémenter et utiliser un logger SLF4J en Java
+
+1. **Importer SLF4J** dans la classe cible (`Logger` et `LoggerFactory`).
+2. **Déclarer la constante `log**` liée à la classe courante (`private static final Logger log = ...`).
+3. **Appeler `log.<niveau>(...)**` dans vos méthodes pour tracer l'exécution (`info`, `debug`, `warn`, `error`).
+
+### 1. Importer les classes SLF4J
+
+```java
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+```
+
+### 2. Déclarer le logger dans la classe
+
+```java
+private static final Logger log = LoggerFactory.getLogger(MaClasse.class);
+
+```
+
+### 3. Écrire les messages de log
+
+```java
+log.info("Message informatif");
+log.info("Valeur : {}", valeur);
+log.warn("Avertissement : {}", detail);
+log.error("Erreur survenue : {}", raison);
+
+```
+
+*Vérification :* exécutez la classe ; chaque appel affiche l'horodatage, le niveau, le nom de la classe et le message dans la console.
+
