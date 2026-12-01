@@ -12,6 +12,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Optional;
+
 @SpringBootApplication
 public class SpringShopJpaApplication implements CommandLineRunner {
     private final ArticleRepository articleRepository;
@@ -115,7 +117,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
             log.info("Data is present in data base : first insert is ignore");
         }
         log.info("Afficher le premier article de la table Article");
-        Article articleUnique = articleRepository.findById(1);
+        Optional<Article> articleUnique = articleRepository.findById(1);
         log.info(articleUnique.toString());
         log.info("");
         log.info("Afficher tous les articles.");
@@ -126,6 +128,32 @@ public class SpringShopJpaApplication implements CommandLineRunner {
         for(Article article : articleRepository.findAllByBrandAndDescriptionContains("Samsung", "sam" )) {
             log.info(article.toString());
         }
+        log.info("Test effacement");
+
+        log.info("");
+        log.info("Création d'un nouvel article pour le test");
+
+        Optional<Integer> idArticleNouveau = articleRepository.addArticle(
+                "Clavier sans fil Azerty Apple Magic Keyboard Blanc ",
+                "Apple",
+                "Le Magic Keyboard vous garantit une frappe d’un confort et d’une précision remarquables sur Mac ou Apple Vision Pro. Sans fil et rechargeable, il intègre une batterie longue durée et fonctionne environ un mois ou plus entre deux charges. Il s’associe automatiquement à votre Mac, pour que vous puissiez vous mettre au travail sans attendre. Il est doté d’un port USB C et s’accompagne d’un câble de charge USB C tissé qui vous permet de le jumeler et de le recharger en le branchant sur un port USB C de votre Mac.",
+                119.00
+        );
+        if(idArticleNouveau.isPresent()) {
+            log.info("l'article a bien été créé, il a l'id n°" + idArticleNouveau.get().toString() + ".");
+            if(articleRepository.deleteByIdSafe(idArticleNouveau.get())) {
+                log.info("L'article n°"+ idArticleNouveau.get().toString() +  " a bien été effacé");
+                log.info("Test réussi.");
+            } else {
+                log.info("L'article n°"+ idArticleNouveau.get().toString() +  " n'a pas été effacé");
+            }
+
+        } else {
+            log.info("Pour une raison non connue, l'article n'a pas été créé.");
+            log.info("Test échoué.");
+        }
+
+
         log.info("Fin de l'application.");
     }
 }
