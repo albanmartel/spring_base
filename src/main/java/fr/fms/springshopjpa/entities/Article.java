@@ -12,15 +12,25 @@ public class Article {
 
     private String name;
     private String brand;
+    private String description;
     private double price;
 
     public Article() {
     }
 
-    public Article(String name, String brand, double price) {
-    this.name = name;
-    this.brand = brand;
-    this.price = price;
+    public Article(String name, String brand, String description, double price) {
+        this.name = name;
+        this.brand = brand;
+        this.description = description;
+        this.price = price;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public Integer getId() {
@@ -57,6 +67,6 @@ public class Article {
 
     @Override
     public String toString() {
-        return " [Article numéro: " + id + "; nom: " + name + "; marque: " + brand + "; prix: " + price + "]";
+        return " [Article numéro: " + id + "; nom: " + name + "; description: " + description + "; marque: " + brand + "; prix: " + price + "]";
     }
 }
