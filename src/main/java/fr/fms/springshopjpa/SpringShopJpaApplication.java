@@ -74,30 +74,21 @@ public class SpringShopJpaApplication implements CommandLineRunner {
             articleRepository.save(new Article(
                     "S8",
                     "Samsung",
-                    "Samsung",
+                    "Le Samsung Galaxy S8 est un smartphone Android haut de gamme de type phablette présenté en 2017. Il dispose d'un écran Super AMOLED incurvé de 5,8 pouces, d'un processeur Exynos ou Snapdragon, et d'un appareil photo de 12 Mpx.",
                     250)
             );
             articleRepository.save(new Article(
                     "Galaxy Tab S10",
                     "Samsung",
                     "L’IA accessible à tous\n" +
-                            "\n" +
                             "Des fonctionnalités IA pour retoucher ses photos et faciliter son quotidien, avec Gemini et Entourer pour chercher\n" +
-                            "\n" +
                             "Un design hérité du premium\n" +
-                            "\n" +
                             "Fin, léger et résistant (IP68) pour vous accompagner au quotidien\n" +
-                            "\n" +
                             "Un bel écran immersif de 10.9’’\n" +
-                            "\n" +
                             "Pour profiter de vos films et séries préférés\n" +
-                            "\n" +
                             "Un S Pen inclus\n" +
-                            "\n" +
                             "Pour prendre des notes, vous organiser et libérer votre créativité\n" +
-                            "\n" +
                             "Un écosystème qui vous facilite la vie\n" +
-                            "\n" +
                             "Pour gagner du temps grâce aux interactions intuitives et fluides entre vos appareils Galaxy",
                     649.99)
             );
@@ -129,6 +120,10 @@ public class SpringShopJpaApplication implements CommandLineRunner {
         log.info("");
         log.info("Afficher tous les articles.");
         for(Article article : articleRepository.findAll()) {
+            log.info(article.toString());
+        }
+        log.info("Afficher tous les articles correspondant à une marque et une description.");
+        for(Article article : articleRepository.findAllByBrandAndDescriptionContains("Samsung", "sam" )) {
             log.info(article.toString());
         }
         log.info("Fin de l'application.");
