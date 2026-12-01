@@ -6,6 +6,12 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface ArticleRepository extends JpaRepository<Article, Integer> {
-    // Allow to return all Article corresponding to a specific brand
+    // find all Articles corresponding to a specific brand
     List<Article> findByBrand(String brand);
+    // find all Articles corresponding to a brand like something
+    List<Article> findByBrandContains(String brandLike);
+    // find all Articles corresponding to a brand and a price
+    List<Article> findByBrandAndPrice(String brandLike, double price);
+    // find all Articles corresponding to a brand and a price greater than
+    List<Article> findByBrandAndPriceGreaterThan(String brandLike, double price);
 }
