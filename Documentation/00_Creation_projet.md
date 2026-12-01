@@ -73,3 +73,18 @@ private String description;
 Keep the field as `String`; Hibernate will store and retrieve it normally. You don’t need `@Lob` for this mapping.
 
 This setting affects schema generation. If the table already exists, update the column in MariaDB yourself or use a database migration, since Hibernate may not alter existing columns automatically. `TEXT` holds up to 65,535 bytes, so the number of characters it can hold depends on the character set. <citation src="5"></citation>
+
+## Diminuer ce qui est afficher dans le console SPRING
+
+__aplications.properties :__
+```
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.format_sql=true
+
+# Limiter les logs globaux et garder INFO sur votre package
+logging.level.root=WARN
+logging.level.org.springframework=WARN
+logging.level.org.hibernate=WARN
+logging.level.fr.fms.springshopjpa=INFO
+spring.main.banner-mode=off
+```
