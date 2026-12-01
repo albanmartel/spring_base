@@ -123,6 +123,10 @@ public class SpringShopJpaApplication implements CommandLineRunner {
         } else {
             log.info("Data is present in data base : first insert is ignore");
         }
+        log.info("Afficher le premier article de la table Article");
+        Article articleUnique = articleRepository.findById(1);
+        log.info(articleUnique.toString());
+        log.info("");
         log.info("Afficher tous les articles.");
         for(Article article : articleRepository.findAll()) {
             log.info(article.toString());
