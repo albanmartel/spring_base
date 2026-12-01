@@ -3,6 +3,7 @@ package fr.fms.springshopjpa.entities;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.Column;
 import jakarta.persistence.Id;
 
 @Entity
@@ -12,6 +13,7 @@ public class Article {
 
     private String name;
     private String brand;
+    @Column(columnDefinition = "TEXT")
     private String description;
     private double price;
 
