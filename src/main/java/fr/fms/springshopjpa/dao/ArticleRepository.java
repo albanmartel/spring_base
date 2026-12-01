@@ -23,4 +23,7 @@ public interface ArticleRepository extends JpaRepository<Article, Integer> {
 
     // find an article by it's name
     Article findByName(String name);
+
+    // find all articles containing a specific description and brand
+    List<Article> findAllByBrandAndDescriptionContains(String brand, String descriptionLike);
 }
