@@ -1,5 +1,9 @@
 package fr.fms.springshopjpa;
 
+// It imports Dotenv to load and read variables from a .env file in Java.
+
+import io.github.cdimascio.dotenv.Dotenv;
+
 import fr.fms.springshopjpa.dao.ArticleRepository;
 import fr.fms.springshopjpa.dao.CategoryRepository;
 import fr.fms.springshopjpa.entities.Article;
@@ -12,7 +16,12 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.net.ConnectException;
+import java.sql.SQLException;
 import java.util.Optional;
+
+import org.springframework.boot.builder.SpringApplicationBuilder;
+import org.springframework.dao.DataAccessException;
 
 @SpringBootApplication
 public class SpringShopJpaApplication implements CommandLineRunner {
@@ -26,13 +35,42 @@ public class SpringShopJpaApplication implements CommandLineRunner {
     }
 
     public static void main(String[] args) {
-        SpringApplication.run(SpringShopJpaApplication.class, args);
+        try {
+            Dotenv dotenv = Dotenv.configure()
+                    .ignoreIfMissing()
+                    .load();
+
+            dotenv.entries().forEach(entry -> {
+                if (System.getProperty(entry.getKey()) == null && System.getenv(entry.getKey()) == null) {
+                    System.setProperty(entry.getKey(), entry.getValue());
+                }
+            });
+
+            new SpringApplicationBuilder(SpringShopJpaApplication.class)
+                    .initializers(new DbStartUpInitializer())
+                    .run(args);
+        } catch (Throwable e) {
+            System.err.println(e.getMessage());
+            System.exit(1);
+        }
     }
+
+    private static boolean isDatabaseConnectionFailure(Throwable ex) {
+        for (Throwable cause = ex; cause != null; cause = cause.getCause()) {
+            if (cause instanceof ConnectException
+                    || cause instanceof SQLException
+                    || cause instanceof DataAccessException) {
+                return true;
+            }
+        }
+        return false;
+    }
+
 
     @Override
     public void run(String... args) throws Exception {
-        log.info("Application prête, démarrage des traitements...");
-        log.info("Insertion de données si nécessaire...");
+        log.info("Application ready, starting processing...");
+        log.info("If this hasn't been done yet, Enter data into the database.");
         if (categoryRepository.count() == 0 && articleRepository.count() == 0) {
             log.info("Database is empty: insert initial data");
             categoryRepository.save(new Category("Systèmes d'exploitation"));
@@ -121,11 +159,11 @@ public class SpringShopJpaApplication implements CommandLineRunner {
         log.info(articleUnique.toString());
         log.info("");
         log.info("Afficher tous les articles.");
-        for(Article article : articleRepository.findAll()) {
+        for (Article article : articleRepository.findAll()) {
             log.info(article.toString());
         }
         log.info("Afficher tous les articles correspondant à une marque et une description.");
-        for(Article article : articleRepository.findAllByBrandAndDescriptionContains("Samsung", "sam" )) {
+        for (Article article : articleRepository.findAllByBrandAndDescriptionContains("Samsung", "sam")) {
             log.info(article.toString());
         }
         log.info("Test effacement");
@@ -139,20 +177,19 @@ public class SpringShopJpaApplication implements CommandLineRunner {
                 "Le Magic Keyboard vous garantit une frappe d’un confort et d’une précision remarquables sur Mac ou Apple Vision Pro. Sans fil et rechargeable, il intègre une batterie longue durée et fonctionne environ un mois ou plus entre deux charges. Il s’associe automatiquement à votre Mac, pour que vous puissiez vous mettre au travail sans attendre. Il est doté d’un port USB C et s’accompagne d’un câble de charge USB C tissé qui vous permet de le jumeler et de le recharger en le branchant sur un port USB C de votre Mac.",
                 119.00
         );
-        if(idArticleNouveau.isPresent()) {
+        if (idArticleNouveau.isPresent()) {
             log.info("l'article a bien été créé, il a l'id n°" + idArticleNouveau.get().toString() + ".");
-            if(articleRepository.deleteByIdSafe(idArticleNouveau.get())) {
-                log.info("L'article n°"+ idArticleNouveau.get().toString() +  " a bien été effacé");
+            if (articleRepository.deleteByIdSafe(idArticleNouveau.get())) {
+                log.info("L'article n°" + idArticleNouveau.get().toString() + " a bien été effacé");
                 log.info("Test réussi.");
             } else {
-                log.info("L'article n°"+ idArticleNouveau.get().toString() +  " n'a pas été effacé");
+                log.info("L'article n°" + idArticleNouveau.get().toString() + " n'a pas été effacé");
             }
 
         } else {
             log.info("Pour une raison non connue, l'article n'a pas été créé.");
             log.info("Test échoué.");
         }
-
 
         log.info("Fin de l'application.");
     }
