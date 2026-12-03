@@ -240,68 +240,43 @@ public class SpringShopJpaApplication implements CommandLineRunner {
             log.info("Data is present in data base : first insert is ignore");
         }
         log.info("---------------");
-        log.info("Exercice 1.2");
-        log.info("Afficher le premier article de la table Article");
-        Optional<Article> articleUnique = articleRepository.findById(1);
-        log.info(articleUnique.toString());
-        log.info("");
-        log.info("Afficher tous les articles.");
-        for (Article article : articleRepository.findAll()) {
-            log.info(article.toString());
-        }
-        log.info("---------------");
-        log.info("Exercice 1.3");
-        log.info("Afficher tous les articles correspondant à une marque et une description.");
-        for (Article article : articleRepository.findAllByBrandAndDescriptionContains("Samsung", "sam")) {
-            log.info(article.toString());
-        }
-        log.info("---------------");
-        log.info("Exercice 1.4: Test effacement");
 
-        log.info("");
-        log.info("Création d'un nouvel article pour le test d'effacement");
-
-        Optional<Integer> idArticleNouveau = articleRepository.addArticle(
-                "Clavier sans fil Azerty Apple Magic Keyboard Blanc ",
-                "Apple",
-                "Le Magic Keyboard vous garantit une frappe d’un confort et d’une précision remarquables sur Mac ou Apple Vision Pro. Sans fil et rechargeable, il intègre une batterie longue durée et fonctionne environ un mois ou plus entre deux charges. Il s’associe automatiquement à votre Mac, pour que vous puissiez vous mettre au travail sans attendre. Il est doté d’un port USB C et s’accompagne d’un câble de charge USB C tissé qui vous permet de le jumeler et de le recharger en le branchant sur un port USB C de votre Mac.",
-                119.00,
-                categoryRepository.findByName("Matériel informatique")
-        );
-        if (idArticleNouveau.isPresent()) {
-            log.info("l'article a bien été créé, il a l'id n°" + idArticleNouveau.get().toString() + ".");
-            if (articleRepository.deleteByIdSafe(idArticleNouveau.get())) {
-                log.info("L'article n°" + idArticleNouveau.get().toString() + " a bien été effacé");
-                log.info("Test réussi.");
-            } else {
-                log.info("L'article n°" + idArticleNouveau.get().toString() + " n'a pas été effacé");
-            }
-
-        } else {
-            log.info("Pour une raison non connue, l'article n'a pas été créé.");
-            log.info("Test échoué.");
-        }
+        /*
         log.info("---------------");
         log.info("Exercice 1.5: Modifier article");
         log.info("---------------");
-        Optional<Integer> idArticleTest = articleRepository.addArticle(
-                "Clavier sans fil Azerty Apple Magic Keyboard Blanc ",
-                "Apple",
-                "Le Magic Keyboard vous garantit une frappe d’un confort et d’une précision remarquables sur Mac ou Apple Vision Pro. Sans fil et rechargeable, il intègre une batterie longue durée et fonctionne environ un mois ou plus entre deux charges. Il s’associe automatiquement à votre Mac, pour que vous puissiez vous mettre au travail sans attendre. Il est doté d’un port USB C et s’accompagne d’un câble de charge USB C tissé qui vous permet de le jumeler et de le recharger en le branchant sur un port USB C de votre Mac.",
-                119.00,
-                categoryRepository.findByName("Matériel informatique")
-        );
-        if (idArticleTest.isPresent()){
-            Integer id = idArticleTest.get();
-            Optional<Article> articleAModifier = articleRepository.findById(id);
-            log.info(articleAModifier.toString());
-            log.info("Modifier la marque de Apple en MacInTosh");
-            Article articleTest = articleAModifier.get();
-            articleTest.setBrand("MacInTosh");
-            log.info(articleTest.toString());
+
+        if (articleRepository.existsByName(nouveauTestArticle.getName())){
+            log.info("Existe bien");
+        } else {
+            log.info("N'existe pas");
+            Integer idArticleNouveau = articleNouveau.get().getId();
+            nouveauTestArticle.setId(idArticleNouveau + 1 );
+            articleRepository.save(nouveauTestArticle);
+        }
+
+        if(!articleRepository.existsByNameIgnoreCase(nouveauTestArticle.getName())){
+            articleRepository.save(nouveauTestArticle);
+            log.info("Article créé");
+        } else {
+            log.info("Article déjà présent");
+        }
+
+        Optional<Article> articleTest = articleRepository.findById(nouveauTestArticle.getId());
+
+        if (articleTest.isPresent()) {
+            Optional<Article> articleAModifier = articleRepository.findById(articleTest.get().getId());
+            if (articleAModifier.isPresent()) {
+                Article article = articleAModifier.get();
+                log.info(articleAModifier.toString());
+                log.info("Modifier la marque de Apple en MacInTosh");
+                article.setBrand("MacInTosh");
+                log.info(articleTest.toString());
+            }
         } else {
             log.info("La création d'un nouvel article a échoué");
         }
+
 
         log.info("Exercice 1.6");
         log.info("Afficher les noms de catégories classés par ordre croissant");
@@ -323,5 +298,7 @@ public class SpringShopJpaApplication implements CommandLineRunner {
 
         log.info("Fin de l'application.");
         System.out.println("Fin du run");
+
+         */
     }
 }
