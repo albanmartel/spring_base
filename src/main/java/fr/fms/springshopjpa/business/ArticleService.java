@@ -10,7 +10,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @Transactional
@@ -34,7 +33,7 @@ public class ArticleService {
      * @return the new article ID, or an empty result if the name already exists
      * @throws IllegalArgumentException if the input is invalid or the category is unknown
      */
-    public Optional<Integer> addArticle(String name, String brand, String description, Double price, String categoryName) {
+    public Integer addArticle(String name, String brand, String description, Double price, String categoryName) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Article name is required");
         }
@@ -44,18 +43,18 @@ public class ArticleService {
         }
 
         if (articleRepository.existsByNameIgnoreCase(name.trim())) {
-            return Optional.empty();
+            return null;
         }
 
         Category category = null;
 
         if (categoryName != null && !categoryName.isBlank()){
             String normalizedCategoryName = categoryName.trim();
+            category = categoryRepository.findByNameIgnoreCase(normalizedCategoryName);
 
-            category = categoryRepository.findByNameIgnoreCase(normalizedCategoryName)
-                    .orElseGet(() -> categoryRepository.save(
-                            new Category(normalizedCategoryName)
-                    ));
+            if (category == null) {
+                category = categoryRepository.save(new Category(normalizedCategoryName));
+            }
         }
 
         Article article = new Article(
@@ -67,6 +66,11 @@ public class ArticleService {
         );
 
         Article savedArticle = articleRepository.save(article);
-        return Optional.of(savedArticle.getId());
+        return savedArticle.getId();
+    }
+
+    @Transactional(readOnly = true)
+    public List<Article> listArticles() {
+        return articleRepository.findAll();
     }
 }
