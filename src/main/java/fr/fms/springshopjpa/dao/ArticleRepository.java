@@ -54,6 +54,7 @@ public interface ArticleRepository extends JpaRepository<Article, Integer> {
     // return if article with this name exists, the case is ignoring in the name
     boolean existsByNameIgnoreCase(String name);
 
+    // test if Article corresponding to Id exists
     boolean existsById(Integer id);
 
     // traditional method for deleting an article
