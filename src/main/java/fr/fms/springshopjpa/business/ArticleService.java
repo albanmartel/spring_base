@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @Transactional
@@ -69,8 +70,50 @@ public class ArticleService {
         return savedArticle.getId();
     }
 
+    // return a list of Articles
     @Transactional(readOnly = true)
     public List<Article> listArticles() {
         return articleRepository.findAll();
+    }
+
+    // return a list of Articles in alphabetic order or riverse
+    @Transactional(readOnly = true)
+    public List<Article> findAllSorted(String orderDirection){
+        if (orderDirection.equals("asc")) {
+            return articleRepository.findAllByOrderByNameAsc();
+        }
+
+        return articleRepository.findAllByOrderByNameDesc();
+    }
+
+    // return an article or null obtain with id
+    @Transactional(readOnly = true)
+    public Article findById(Integer id) {
+        Article article;
+        if (id == null || id <= 0 ) {
+            throw new IllegalArgumentException("Article id is required");
+        } else {
+            Optional<Article> searchArticle = articleRepository.findById(id);
+            if (searchArticle.isPresent()) {
+                article = searchArticle.get();
+            } else {
+                article = null;
+            }
+        }
+
+        return article;
+    }
+
+    // return an article or null obtain with name
+    @Transactional(readOnly = true)
+    public Article findByName(String name) {
+        Article article;
+        if (name == null || name.isEmpty()) {
+            throw new IllegalArgumentException("Article id is required");
+        } else {
+            article = articleRepository.findByName(name);
+        }
+
+        return article;
     }
 }
