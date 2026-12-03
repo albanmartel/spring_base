@@ -6,7 +6,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface ArticleRepository extends JpaRepository<Article, Integer> {
 
@@ -31,11 +30,11 @@ public interface ArticleRepository extends JpaRepository<Article, Integer> {
     // find all Articles corresponding to a brand and a price greater than
     List<Article> findByBrandAndPriceGreaterThan(String brandLike, double price);
 
-    // find an article by its id
-    Optional<Article> findById(Integer id);
-
     // find an article by its name
-    Optional<Article> findByName(String name);
+    Article findByName(String name);
+
+    // find an article by its name containing a motive ignoring case
+    Article findByNameIgnoreCase(String name);
 
     // find all articles containing a specific description and brand
     List<Article> findAllByBrandAndDescriptionContains(String brand, String descriptionLike);
