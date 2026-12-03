@@ -43,30 +43,30 @@ public class ArticleService {
             throw new IllegalArgumentException("Price must be non-null and non-negative");
         }
 
-        if (articleRepository.existsByNameIgnoreCase(name.trim())) {
-            return null;
+        String normalizedName = name.trim();
+        if (articleRepository.existsByNameIgnoreCase(normalizedName)) {
+            Article searchArticle = articleRepository.findByNameIgnoreCase(normalizedName);
+            return searchArticle.getId();
         }
 
         Category category = null;
-
-        if (categoryName != null && !categoryName.isBlank()){
+        if (categoryName != null && !categoryName.isBlank()) {
             String normalizedCategoryName = categoryName.trim();
+            // Searches for the existing category (returns the entity found, or null if not found)
             category = categoryRepository.findByNameIgnoreCase(normalizedCategoryName);
-
-            if (category == null) {
-                category = categoryRepository.save(new Category(normalizedCategoryName));
-            }
         }
 
         Article article = new Article(
-                name.trim(),
-                brand,
-                description,
+                normalizedName,
+                brand != null ? brand.trim() : null,
+                description != null ? description.trim() : null,
                 price,
+                //Existing category if found, otherwise null
                 category
         );
 
         Article savedArticle = articleRepository.save(article);
+        System.out.println("Article n°" + savedArticle.getId());
         return savedArticle.getId();
     }
 
@@ -78,7 +78,7 @@ public class ArticleService {
 
     // return a list of Articles in alphabetic order or riverse
     @Transactional(readOnly = true)
-    public List<Article> findAllSorted(String orderDirection){
+    public List<Article> findAllSorted(String orderDirection) {
         if (orderDirection.equals("asc")) {
             return articleRepository.findAllByOrderByNameAsc();
         }
@@ -90,7 +90,7 @@ public class ArticleService {
     @Transactional(readOnly = true)
     public Article findById(Integer id) {
         Article article;
-        if (id == null || id <= 0 ) {
+        if (id == null || id <= 0) {
             throw new IllegalArgumentException("Article id is required");
         } else {
             Optional<Article> searchArticle = articleRepository.findById(id);
@@ -145,7 +145,7 @@ public class ArticleService {
 
     // safer method for deleting an article
     @Transactional
-    public boolean deleteArticle(Integer id){
+    public boolean deleteArticle(Integer id) {
         return articleRepository.deleteByIdSafe(id);
     }
 }
