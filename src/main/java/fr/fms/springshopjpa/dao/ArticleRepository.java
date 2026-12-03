@@ -10,21 +10,6 @@ import java.util.Optional;
 
 public interface ArticleRepository extends JpaRepository<Article, Integer> {
 
-    // Add a new Article
-    @Transactional
-    default Optional<Integer> addArticle(String name, String brand, String description, double price, Category category) {
-        if (name == null || brand == null || description == null) {
-            return Optional.empty();
-        }
-        Article article = new Article();
-        article.setName(name);
-        article.setBrand(brand);
-        article.setDescription(description);
-        article.setPrice(price);
-        article.setCategory(category);
-        Article saved = save(article);
-        return Optional.ofNullable(saved.getId());
-    }
     // find all Articles
     List<Article> findAll();
 
@@ -64,7 +49,11 @@ public interface ArticleRepository extends JpaRepository<Article, Integer> {
     // find all articles corresponding to Category Name ignoring Case
     List<Article> findByCategoryNameIgnoreCase(String name);
 
+    // return if article with this name exists
     boolean existsByName(String name);
+
+    // return if article with this name exists, the case is ignoring in the name
+    boolean existsByNameIgnoreCase(String name);
 
     boolean existsById(Integer id);
 
