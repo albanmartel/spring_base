@@ -2,21 +2,25 @@ package fr.fms.springshopjpa;
 
 
 import fr.fms.springshopjpa.business.ArticleService;
+import fr.fms.springshopjpa.entities.Article;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
-
+// To use Logger
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 @Component
 public class DemoRunner implements CommandLineRunner {
 
     private final ArticleService articleService;
 
-    public DemoRunner(ArticleService articleService){
+    private static final Logger log = LoggerFactory.getLogger(DemoRunner.class);
+
+    public DemoRunner(ArticleService articleService) {
 
         this.articleService = articleService;
     }
-
 
 
     /**
@@ -34,5 +38,22 @@ public class DemoRunner implements CommandLineRunner {
                 119.00,
                 "Matériel informatique"
         );
+        log.info("Exercice 1.2");
+        log.info("Afficher le premier article de la table Article");
+        Article articleUnique = articleService.findById(1);
+        log.info(articleUnique.toString());
+        log.info("");
+        log.info("Afficher tous les articles.");
+        for (Article article : articleService.listArticles()) {
+            log.info(article.toString());
+        }
+        log.info("---------------");
+        log.info("Exercice 1.3");
+        log.info("Afficher tous les articles correspondant à une marque et une description.");
+        for (Article article : articleService.findArticlesByBrandAndDescription("Samsung", "sam")) {
+            log.info(article.toString());
+        }
+        log.info("---------------");
+
     }
 }
