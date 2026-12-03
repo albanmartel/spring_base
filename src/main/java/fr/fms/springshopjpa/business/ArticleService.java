@@ -142,4 +142,10 @@ public class ArticleService {
 
         return articles;
     }
+
+    // safer method for deleting an article
+    @Transactional
+    public boolean deleteArticle(Integer id){
+        return articleRepository.deleteByIdSafe(id);
+    }
 }
