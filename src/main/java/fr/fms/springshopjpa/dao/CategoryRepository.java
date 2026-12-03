@@ -4,7 +4,6 @@ import fr.fms.springshopjpa.entities.Category;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;
-import java.util.Optional;
 
 public interface CategoryRepository extends JpaRepository<Category, Integer> {
     // Searches for a category whose name exactly matches the provided value.
@@ -15,7 +14,7 @@ public interface CategoryRepository extends JpaRepository<Category, Integer> {
 
     // Searches for a category by its ID.
     // “Optional” accounts for the case where no category matches.
-    Optional<Category> findById(Integer id);
+    //Category findById(Integer id);
 
     // Find all By Name alphabetical order
     List<Category> findAllByOrderByNameAsc();
@@ -27,5 +26,5 @@ public interface CategoryRepository extends JpaRepository<Category, Integer> {
     boolean existsByNameIgnoreCase(String name);
 
     // return the category corresponding to a name, case is ignore in the name
-    Optional<Category> findByNameIgnoreCase(String name);
+    Category findByNameIgnoreCase(String name);
 }
