@@ -22,4 +22,10 @@ public interface CategoryRepository extends JpaRepository<Category, Integer> {
 
     // Find all By Name reverse alphabetical order
     List<Category> findAllByOrderByNameDesc();
+
+    // return if a corresponding name category exists, case is ignore
+    boolean existsByNameIgnoreCase(String name);
+
+    // return the category corresponding to a name, case is ignore in the name
+    Optional<Category> findByNameIgnoreCase(String name);
 }
