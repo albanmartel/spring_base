@@ -130,4 +130,16 @@ public class ArticleService {
         return article;
     }
 
+    // return find alls articles corresponding to brand and an extract of description
+    @Transactional(readOnly = true)
+    public List<Article> findArticlesByBrandAndDescription(String brand, String descriptionLike) {
+        List<Article> articles;
+        if (brand.isEmpty() || descriptionLike.isEmpty()) {
+            throw new IllegalArgumentException("brand or descriptionLike are required");
+        } else {
+            articles = articleRepository.findAllByBrandAndDescriptionContains(brand, descriptionLike);
+        }
+
+        return articles;
+    }
 }
