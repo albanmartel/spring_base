@@ -116,4 +116,18 @@ public class ArticleService {
 
         return article;
     }
+
+    // return find an article by its name containing a motive ignoring case
+    @Transactional(readOnly = true)
+    public Article findNameContains(String name) {
+        Article article;
+        if (name == null || name.isEmpty()) {
+            throw new IllegalArgumentException("Article id is required");
+        } else {
+            article = articleRepository.findByNameIgnoreCase(name);
+        }
+
+        return article;
+    }
+
 }
