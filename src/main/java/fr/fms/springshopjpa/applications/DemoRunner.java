@@ -1,4 +1,4 @@
-package fr.fms.springshopjpa;
+package fr.fms.springshopjpa.applications;
 
 
 import fr.fms.springshopjpa.business.ArticleService;
@@ -13,7 +13,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 @Component
-public class DemoRunner implements CommandLineRunner {
+public class DemoRunner {
 
     private final ArticleService articleService;
 
@@ -35,7 +35,7 @@ public class DemoRunner implements CommandLineRunner {
      * @throws Exception on error
      */
     @Override
-    public void run(String... args) throws Exception {
+    public void runTests(String... args) throws Exception {
         log.info("---------------");
         log.info("--- Run DemoRunner ---------");
         log.info("---------------");
