@@ -156,9 +156,16 @@ public class ArticleService {
         return articleRepository.deleteByIdSafe(id);
     }
 
-    // safer methode for update or modify an article
+    // safer method for update or modify an article
     @Transactional
     public Article updateArticle(Article article) {
         return articleRepository.save(article);
+    }
+
+    // safer
+    @Transactional
+    public List<Article> findAllByCategory(String categoryPartName){
+        Category category = categoryRepository.findByNameContains(categoryPartName);
+        return articleRepository.findByCategoryNameIgnoreCase(category.getName());
     }
 }
