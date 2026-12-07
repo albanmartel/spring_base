@@ -2,7 +2,9 @@ package fr.fms.springshopjpa;
 
 
 import fr.fms.springshopjpa.business.ArticleService;
+import fr.fms.springshopjpa.business.CategoryService;
 import fr.fms.springshopjpa.entities.Article;
+import fr.fms.springshopjpa.entities.Category;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
@@ -15,11 +17,14 @@ public class DemoRunner implements CommandLineRunner {
 
     private final ArticleService articleService;
 
+    private final CategoryService categoryService;
+
     private static final Logger log = LoggerFactory.getLogger(DemoRunner.class);
 
-    public DemoRunner(ArticleService articleService) {
+    public DemoRunner(ArticleService articleService,  CategoryService categoryService) {
 
         this.articleService = articleService;
+        this.categoryService = categoryService;
     }
 
 
@@ -98,25 +103,23 @@ public class DemoRunner implements CommandLineRunner {
         log.info("---------------");
         log.info("Exercice 1.6");
         log.info("Afficher les noms de catégories classés par ordre croissant");
-        /*
-        for (Category category : categoryRepository.findAllByOrderByNameAsc()) {
+        for (Category category : categoryService.findAllByOrderByNameAsc()) {
             log.info(category.toString());
         }
         log.info("---------------");
         log.info("Exercice 1.6");
         log.info("Afficher les noms de catégories classés par ordre décroissant");
-        for (Category category : categoryRepository.findAllByOrderByNameDesc()) {
+        for (Category category : categoryService.findAllByOrderByNameDesc()) {
             log.info(category.toString());
         }
 
         log.info("");
         log.info("Afficher tous les articles de la catégorie Smartphone");
-        for (Article article: articleRepository.findByCategoryName("Smartphone")) {
+        for (Article article: articleService.findAllByCategory("Smartphone")) {
             log.info(article.toString());
         }
         log.info("---------------");
         log.info("Fin de l'application.");
-        */
         System.out.println("Fin du run");
 
     }
