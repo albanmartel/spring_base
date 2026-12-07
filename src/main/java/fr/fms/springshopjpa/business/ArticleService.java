@@ -6,6 +6,7 @@ import fr.fms.springshopjpa.dao.CategoryRepository;
 import fr.fms.springshopjpa.entities.Article;
 import fr.fms.springshopjpa.entities.Category;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -34,6 +35,7 @@ public class ArticleService {
      * @return the new article ID, or an empty result if the name already exists
      * @throws IllegalArgumentException if the input is invalid or the category is unknown
      */
+    @Transactional
     public Integer addArticle(String name, String brand, String description, Double price, String categoryName) {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Article name is required");
@@ -65,9 +67,14 @@ public class ArticleService {
                 category
         );
 
-        Article savedArticle = articleRepository.save(article);
+        try{
+                    Article savedArticle = articleRepository.save(article);
         System.out.println("Article n°" + savedArticle.getId());
         return savedArticle.getId();
+        } catch (DataAccessException ex) {
+            throw ex;
+        }
+
     }
 
     // return a list of Articles
@@ -147,5 +154,11 @@ public class ArticleService {
     @Transactional
     public boolean deleteArticle(Integer id) {
         return articleRepository.deleteByIdSafe(id);
+    }
+
+    // safer methode for update or modify an article
+    @Transactional
+    public Article updateArticle(Article article) {
+        return articleRepository.save(article);
     }
 }
