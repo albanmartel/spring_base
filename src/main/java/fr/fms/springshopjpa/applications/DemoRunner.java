@@ -21,7 +21,7 @@ public class DemoRunner {
 
     private static final Logger log = LoggerFactory.getLogger(DemoRunner.class);
 
-    public DemoRunner(ArticleService articleService,  CategoryService categoryService) {
+    public DemoRunner(ArticleService articleService, CategoryService categoryService) {
 
         this.articleService = articleService;
         this.categoryService = categoryService;
@@ -34,7 +34,6 @@ public class DemoRunner {
      * @param args incoming main method arguments
      * @throws Exception on error
      */
-    @Override
     public void runTests(String... args) throws Exception {
         log.info("---------------");
         log.info("--- Run DemoRunner ---------");
@@ -115,7 +114,7 @@ public class DemoRunner {
 
         log.info("");
         log.info("Afficher tous les articles de la catégorie Smartphone");
-        for (Article article: articleService.findAllByCategory("Smartphone")) {
+        for (Article article : articleService.findAllByCategory("Smartphone")) {
             log.info(article.toString());
         }
         log.info("---------------");
