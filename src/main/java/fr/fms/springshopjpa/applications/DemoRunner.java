@@ -21,6 +21,12 @@ public class DemoRunner {
 
     private static final Logger log = LoggerFactory.getLogger(DemoRunner.class);
 
+    /**
+     * Injection of repositories via the constructor.
+     *
+     * @param articleService article service
+     * @param categoryService category service
+     */
     public DemoRunner(ArticleService articleService, CategoryService categoryService) {
 
         this.articleService = articleService;
