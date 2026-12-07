@@ -32,6 +32,8 @@ public class DemoRunner implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         log.info("---------------");
+        log.info("--- Run DemoRunner ---------");
+        log.info("---------------");
         log.info("Exercice 1.2");
         log.info("Afficher le premier article de la table Article");
         Article articleUnique = articleService.findById(1);
@@ -49,7 +51,7 @@ public class DemoRunner implements CommandLineRunner {
         }
         log.info("---------------");
 
-                log.info("---------------");
+        log.info("---------------");
         log.info("Exercice 1.4: Test effacement");
 
         log.info("");
@@ -65,14 +67,57 @@ public class DemoRunner implements CommandLineRunner {
 
         log.info("l'article n°" + articleId + ".");
 
-        if (articleService.deleteArticle(articleId)){
+        if (articleService.deleteArticle(articleId)) {
             log.info("L'article n°" + articleId + " a bien été effacé");
             log.info("Test réussi.");
         } else {
-            log.info("Pour une raison non connue, l'article n'a pas été créé.");
+            log.info("Pour une raison non connue, l'article n'a pas été effacé.");
             log.info("Test échoué.");
         }
         log.info("---------------");
+        log.info("---------------");
+        log.info("Exercice 1.5: Modifier article");
+        log.info("---------------");
+        log.info("");
+        log.info("Création article de test");
+        Integer articleIdTest = articleService.addArticle(
+                "Clavier sans fil Azerty Apple Magic Keyboard Blanc ",
+                "Apple",
+                "Le Magic Keyboard vous garantit une frappe d’un confort et d’une précision remarquables sur Mac ou Apple Vision Pro. Sans fil et rechargeable, il intègre une batterie longue durée et fonctionne environ un mois ou plus entre deux charges. Il s’associe automatiquement à votre Mac, pour que vous puissiez vous mettre au travail sans attendre. Il est doté d’un port USB C et s’accompagne d’un câble de charge USB C tissé qui vous permet de le jumeler et de le recharger en le branchant sur un port USB C de votre Mac.",
+                119.00,
+                "Materiel informatique"
+        );
+        Article articleTest = articleService.findById(articleIdTest);
+        log.info("Afficher la marque de l'article de test " + articleTest.getBrand() + ".");
+        articleTest.setBrand("Macintosh");
+        articleTest = articleService.updateArticle(articleTest);
+        log.info("Afficher l'article modifier");
+        log.info(articleTest.toString());
+        log.info("Afficher le champ marque modifié: " + articleTest.getBrand() + ".");
+        articleService.deleteArticle(articleTest.getId());
+        log.info("---------------");
+        log.info("Exercice 1.6");
+        log.info("Afficher les noms de catégories classés par ordre croissant");
+        /*
+        for (Category category : categoryRepository.findAllByOrderByNameAsc()) {
+            log.info(category.toString());
+        }
+        log.info("---------------");
+        log.info("Exercice 1.6");
+        log.info("Afficher les noms de catégories classés par ordre décroissant");
+        for (Category category : categoryRepository.findAllByOrderByNameDesc()) {
+            log.info(category.toString());
+        }
+
+        log.info("");
+        log.info("Afficher tous les articles de la catégorie Smartphone");
+        for (Article article: articleRepository.findByCategoryName("Smartphone")) {
+            log.info(article.toString());
+        }
+        log.info("---------------");
+        log.info("Fin de l'application.");
+        */
+        System.out.println("Fin du run");
 
     }
 }
